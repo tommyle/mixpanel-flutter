@@ -209,7 +209,8 @@ public class SwiftMixpanelFlutterPlugin: NSObject, FlutterPlugin {
 
         var instance = Mixpanel.getInstance(name: token)
         if instance == nil {
-            instance = Mixpanel.initialize(token: token, trackAutomaticEvents: trackAutomaticEvents!, instanceName: token)
+            let options = MixpanelOptions(token: token, instanceName: token, trackAutomaticEvents: trackAutomaticEvents!)
+            instance = Mixpanel.initialize(options: options)
         }
 
         return instance
